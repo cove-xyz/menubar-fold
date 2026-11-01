@@ -13,6 +13,21 @@ Native Swift, AppKit only, one source file, no dependencies, no permissions.
 
 To start at login: System Settings → General → Login Items → add the app.
 
+## Hotkeys
+
+⌃⌥ + first letter opens an app (`Sources/AppKeys.swift`): **M** Muse, **C** Claude, **G** ChatGPT,
+**B** Beeper, **N** Granola, **W** Chrome, **S** Slack. Carbon hot keys, no permissions.
+
+Window tiling on ⌃⌥ + arrows is a system setting (applies to apps opened after it's set):
+
+```sh
+E=$'\033'
+defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Move & Resize${E}Left" $'^~\uF702'
+defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Move & Resize${E}Right" $'^~\uF703'
+defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Fill" $'^~\uF700'
+defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Move & Resize${E}Return to Previous Size" $'^~\uF701'
+```
+
 ## How it works (and why Ice broke)
 
 On macOS 27 a single `MenuBarAgent` process draws one menu bar window per display, and status

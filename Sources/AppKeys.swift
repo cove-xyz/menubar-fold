@@ -34,6 +34,31 @@ func registerAppKeys() {
     }
 }
 
+// The right-click menu doubles as the cheat sheet; clicking a row opens that app.
+func shortcutsMenu() -> NSMenu {
+    let menu = NSMenu()
+    for entry in appKeys {
+        let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: entry.bundleID)
+        let name = url.map { FileManager.default.displayName(atPath: $0.path).replacingOccurrences(of: ".app", with: "") } ?? entry.bundleID
+        let item = NSMenuItem(title: name, action: #selector(AppOpener.open(_:)), keyEquivalent: entry.letter.lowercased())
+        item.keyEquivalentModifierMask = [.control, .option]
+        item.representedObject = entry.bundleID
+        item.target = AppOpener.shared
+        if let url { item.image = NSWorkspace.shared.icon(forFile: url.path); item.image?.size = NSSize(width: 16, height: 16) }
+        menu.addItem(item)
+    }
+    menu.addItem(.separator())
+    let windows = NSMenuItem(title: "Move window: ⌃⌥ ← → ↑ ↓", action: nil, keyEquivalent: "")
+    windows.isEnabled = false
+    menu.addItem(windows)
+    return menu
+}
+
+final class AppOpener: NSObject {
+    static let shared = AppOpener()
+    @objc func open(_ sender: NSMenuItem) { openApp(sender.representedObject as! String) }
+}
+
 private func openApp(_ bundleID: String) {
     guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else {
         NSLog("No app installed for \(bundleID)")

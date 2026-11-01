@@ -9,7 +9,7 @@ Native Swift, AppKit only, one source file, no dependencies, no permissions.
 2. Click the chevron to reveal. A thin divider appears just left of it.
 3. Command-drag icons you rarely use to the **left** of the divider; keep the rest to the right.
    You can Command-drag the divider and chevron too. macOS remembers positions.
-4. Click the chevron to hide. Right-click it to quit.
+4. Click the chevron to hide. Right-click it for the shortcut cheat sheet (and Quit).
 
 To start at login: System Settings → General → Login Items → add the app.
 

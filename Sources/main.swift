@@ -58,7 +58,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func toggleClicked() {
         if NSApp.currentEvent?.type == .rightMouseUp {
-            let menu = NSMenu()
+            let menu = shortcutsMenu()
+            menu.addItem(.separator())
             menu.addItem(withTitle: "Quit Menu Bar Fold", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             toggle.menu = menu
             toggle.button?.performClick(nil)

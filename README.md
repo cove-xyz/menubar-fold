@@ -16,7 +16,7 @@ To start at login: System Settings → General → Login Items → add the app.
 ## Hotkeys
 
 ⌃⌥ + first letter opens an app (`Sources/AppKeys.swift`): **M** Muse, **C** Claude, **G** ChatGPT,
-**B** Beeper, **N** Granola, **W** Chrome, **S** Slack, **T** Warp. Carbon hot keys, no permissions.
+**B** Beeper, **N** Granola, **W** Chrome, **S** Slack, **T** Warp, **P** Spotify. Carbon hot keys, no permissions.
 
 Window tiling on ⌃⌥ + arrows is a system setting (applies to apps opened after it's set):
 

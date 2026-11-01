@@ -12,6 +12,7 @@ let appKeys: [(key: Int, letter: String, bundleID: String)] = [
     (kVK_ANSI_W, "W", "com.google.Chrome"),                // Chrome (web)
     (kVK_ANSI_S, "S", "com.tinyspeck.slackmacgap"),        // Slack
     (kVK_ANSI_T, "T", "dev.warp.Warp-Stable"),            // Warp (terminal)
+    (kVK_ANSI_P, "P", "com.spotify.client"),              // Spotify (play)
 ]
 
 func registerAppKeys() {

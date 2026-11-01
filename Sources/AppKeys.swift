@@ -11,6 +11,7 @@ let appKeys: [(key: Int, letter: String, bundleID: String)] = [
     (kVK_ANSI_N, "N", "com.granola.app"),                  // Granola (meeting notes)
     (kVK_ANSI_W, "W", "com.google.Chrome"),                // Chrome (web)
     (kVK_ANSI_S, "S", "com.tinyspeck.slackmacgap"),        // Slack
+    (kVK_ANSI_T, "T", "dev.warp.Warp-Stable"),            // Warp (terminal)
 ]
 
 func registerAppKeys() {

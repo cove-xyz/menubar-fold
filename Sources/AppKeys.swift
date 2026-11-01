@@ -51,6 +51,9 @@ func shortcutsMenu() -> NSMenu {
     let windows = NSMenuItem(title: "Move window: ⌃⌥ ← → ↑ ↓", action: nil, keyEquivalent: "")
     windows.isEnabled = false
     menu.addItem(windows)
+    let dock = NSMenuItem(title: "Hide/show Dock: ⌥⌘D", action: nil, keyEquivalent: "")
+    dock.isEnabled = false
+    menu.addItem(dock)
     return menu
 }
 

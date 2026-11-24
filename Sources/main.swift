@@ -8,6 +8,11 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var toggle: NSStatusItem!
     private var divider: NSStatusItem!
+    // Extra wide items next to the divider, only present while hidden. One item can't be wider than
+    // about half the smallest display, but a wide notchless external display can have more free
+    // space than that, so a single divider would fit there and leave the icons visible. Several
+    // spacers that each fit under the cap add up to more than any display's width.
+    private var spacers: [NSStatusItem] = []
     private var hidden = false
     private let dividerShownLength: CGFloat = 12
 
@@ -39,21 +44,61 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setHidden(true)
     }
 
-    // Wide enough to never fit, narrow enough not to be discarded: MenuBarAgent drops items
-    // wider than about half the display (740pt worked, 755pt was dropped on a 1512pt screen).
+    // Narrow enough not to be discarded on ANY display: MenuBarAgent drops items wider than
+    // about half the display (740pt worked, 755pt was dropped on a 1512pt screen). The same item
+    // is drawn on every display, so the smallest one sets the cap.
     private var hiddenLength: CGFloat {
-        guard let screen = NSScreen.main else { return 500 }
-        let cap = screen.frame.width / 2 - 40
-        // On a notched display status items only live right of the notch.
-        if let right = screen.auxiliaryTopRightArea { return min(right.width, cap) }
-        return cap
+        let caps = NSScreen.screens.map { screen -> CGFloat in
+            let cap = screen.frame.width / 2 - 40
+            // On a notched display status items only live right of the notch.
+            if let right = screen.auxiliaryTopRightArea { return min(right.width, cap) }
+            return cap
+        }
+        return caps.min() ?? 500
     }
 
     private func setHidden(_ hide: Bool) {
         hidden = hide
+        removeSpacers()
         divider.length = hide ? hiddenLength : dividerShownLength
+        // No line while hidden: on a wide display the divider can stay on screen as blank space.
+        divider.button?.image = hide ? nil : Self.dividerImage
         let symbol = hide ? "chevron.compact.left" : "chevron.compact.right"
         toggle.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+        // Spacers go in once the toggle has settled into place, since they're positioned from it.
+        if hide { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.addSpacers() } }
+    }
+
+    // A new status item's "Preferred Position" is its distance in points from the right edge of
+    // the menu bar. Putting spacers just past the toggle's left edge drops them between the hidden
+    // icons and the toggle, which is the only place they work.
+    private func addSpacers() {
+        guard hidden, spacers.isEmpty else { return }
+        let length = hiddenLength
+        let count = spacerCount(length) - 1
+        guard count > 0, let window = toggle.button?.window, let screen = window.screen else { return }
+        let distance = screen.frame.maxX - window.frame.minX
+        let defaults = UserDefaults.standard
+        for i in 0..<count {
+            let name = "Spacer\(i + 1)"
+            defaults.set(Double(distance) + 1, forKey: "NSStatusItem Preferred Position \(name)")
+            defaults.removeObject(forKey: "NSStatusItem Visible \(name)")
+            let item = NSStatusBar.system.statusItem(withLength: length)
+            item.autosaveName = name
+            item.button?.setAccessibilityLabel("Menu bar spacer")
+            spacers.append(item)
+        }
+    }
+
+    private func removeSpacers() {
+        spacers.forEach { NSStatusBar.system.removeStatusItem($0) }
+        spacers.removeAll()
+    }
+
+    // Enough wide items that together they're wider than the widest display, so they can't all fit.
+    private func spacerCount(_ length: CGFloat) -> Int {
+        let widest = NSScreen.screens.map(\.frame.width).max() ?? 0
+        return max(1, Int((widest / length).rounded(.up)))
     }
 
     @objc private func toggleClicked() {
@@ -70,7 +115,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func screensChanged() {
-        if hidden { divider.length = hiddenLength }
+        if hidden { setHidden(true) }
     }
 
     private static let dividerImage: NSImage = {

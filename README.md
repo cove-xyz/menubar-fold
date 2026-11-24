@@ -18,15 +18,9 @@ To start at login: System Settings → General → Login Items → add the app.
 ⌃⌥ + first letter opens an app (`Sources/AppKeys.swift`): **M** Muse, **C** Claude, **G** ChatGPT,
 **B** Beeper, **N** Granola, **W** Chrome, **S** Slack, **T** Warp, **P** Spotify. Carbon hot keys, no permissions.
 
-Window tiling on ⌃⌥ + arrows is a system setting (applies to apps opened after it's set):
-
-```sh
-E=$'\033'
-defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Move & Resize${E}Left" $'^~\uF702'
-defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Move & Resize${E}Right" $'^~\uF703'
-defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Fill" $'^~\uF700'
-defaults write -g NSUserKeyEquivalents -dict-add "${E}Window${E}Move & Resize${E}Return to Previous Size" $'^~\uF701'
-```
+The right-click cheat sheet also lists window keys that come from other apps:
+[Rectangle](https://rectangleapp.com) halves (⌃⌥ arrows), quadrants (⌃⌥ U I J K), maximize (⌃⌥↩),
+other screen (⌃⌥⌘ ← →); macOS's ⌘` (next window of the same app) and ⌥⌘D (Dock).
 
 ## How it works (and why Ice broke)
 
@@ -45,8 +39,12 @@ Verified on macOS 27.2 (26B123), 1512pt notched display, 2026-10-31.
 - **Width cap.** MenuBarAgent discards items wider than about half the display (740pt worked,
   755pt was dropped on a 1512pt screen). The divider uses `min(space right of notch, width/2 − 40)`.
   If it were ever dropped, everything just shows — it fails open.
-- **Wide external displays without a notch.** If the free space left of the divider is wider than
-  half the screen, the divider fits and those icons stay visible. Not an issue on the built-in display.
+- **Wide external displays without a notch.** One item can't be wider than about half the smallest
+  display, but a wide external display can have more free space than that, so a lone divider would
+  fit there and leave the icons showing. While hidden, the app adds blank spacer items next to the
+  toggle until their total is wider than the widest display. A new item's `Preferred Position` is
+  its distance in points from the right edge, so they're placed from the toggle's actual frame.
+  On a wide display one spacer may stay on screen as blank space.
 - While hidden, the system `«` may disappear; use the chevron.
 - Clock, Control Center and other system items can't be hidden this way.
 - The first-launch placement uses the undocumented `NSStatusItem Preferred Position <name>`

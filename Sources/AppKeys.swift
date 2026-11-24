@@ -2,7 +2,7 @@ import AppKit
 import Carbon.HIToolbox
 
 // ⌃⌥ + letter opens (or brings forward) an app. Carbon hot keys need no permissions.
-// Window tiling on ⌃⌥ + arrows is a system setting, not code: see README.
+// Window tiling (⌃⌥ arrows, U I J K) is Rectangle's; the cheat sheet just lists it.
 let appKeys: [(key: Int, letter: String, bundleID: String)] = [
     (kVK_ANSI_M, "M", "com.meta.endo"),                    // Muse
     (kVK_ANSI_C, "C", "com.anthropic.claudefordesktop"),   // Claude
@@ -48,12 +48,16 @@ func shortcutsMenu() -> NSMenu {
         menu.addItem(item)
     }
     menu.addItem(.separator())
-    let windows = NSMenuItem(title: "Move window: ⌃⌥ ← → ↑ ↓", action: nil, keyEquivalent: "")
-    windows.isEnabled = false
-    menu.addItem(windows)
-    let dock = NSMenuItem(title: "Hide/show Dock: ⌥⌘D", action: nil, keyEquivalent: "")
-    dock.isEnabled = false
-    menu.addItem(dock)
+    for line in ["Halves: ⌃⌥ ← → ↑ ↓",
+                 "Quadrants: ⌃⌥ U I  J K",
+                 "Maximize: ⌃⌥ ↩",
+                 "To other screen: ⌃⌥⌘ ← →",
+                 "Next window, same app: ⌘`",
+                 "Hide/show Dock: ⌥⌘D"] {
+        let item = NSMenuItem(title: line, action: nil, keyEquivalent: "")
+        item.isEnabled = false
+        menu.addItem(item)
+    }
     return menu
 }
 

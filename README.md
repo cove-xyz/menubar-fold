@@ -50,3 +50,7 @@ Verified on macOS 27.2 (26B123), 1512pt notched display, 2026-10-31.
 - The first-launch placement uses the undocumented `NSStatusItem Preferred Position <name>`
   default (still honoured on 27.2). If a future macOS ignores it, the pair just appears at the
   far left — Command-drag it into place.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

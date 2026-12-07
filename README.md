@@ -1,7 +1,7 @@
 # Menu Bar Fold
 
 One menu bar toggle that hides rarely used icons on macOS 27 (Golden Gate). Apps keep running.
-Native Swift, AppKit only, one source file, no dependencies, no permissions.
+Native Swift, AppKit only, no dependencies. No permissions, except Accessibility if you use the Spotlight key.
 
 ## Use
 
@@ -17,6 +17,12 @@ To start at login: System Settings → General → Login Items → add the app.
 
 ⌃⌥ + first letter opens an app (`Sources/AppKeys.swift`): **M** Muse, **C** Claude, **G** ChatGPT,
 **B** Beeper, **N** Granola, **W** Chrome, **S** Slack, **T** Warp, **P** Spotify. Carbon hot keys, no permissions.
+
+**⌃⌥Space** opens Spotlight. macOS 27 has no Spotlight app to launch, so the app presses ⌘Space for
+you, which needs Accessibility permission: the first press brings up the macOS prompt (System Settings →
+Privacy & Security → Accessibility). The build is ad-hoc signed, so after a rebuild macOS stops honouring
+the old grant: remove Menu Bar Fold from that list and add it again. If you moved Spotlight off ⌘Space,
+change the key in `openSpotlight()`.
 
 The right-click cheat sheet also lists window keys that come from other apps:
 [Rectangle](https://rectangleapp.com) halves (⌃⌥ arrows), quadrants (⌃⌥ U I J K), maximize (⌃⌥↩),
